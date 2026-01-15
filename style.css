@@ -1,0 +1,150 @@
+/* Reset y estilos base optimizados para Android */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Añadimos fallback de fuente por si Orbitron no carga */
+  font-family: 'Orbitron', sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Evitamos overflow no deseado en pantallas pequeñas */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  color: #fff;
+  min-height: 100vh;
+  /* Ajustamos padding para pantallas pequeñas */
+  padding: 15px;
+  padding: clamp(15px, 4vw, 30px);
+}
+
+h1 {
+  text-align: center;
+  /* Tamaño responsivo con clamp */
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  color: #00f7ff;
+  text-shadow: 0 0 15px #00f7ff;
+  margin-bottom: clamp(15px, 5vw, 30px);
+  /* Evitamos que el texto se desborde */
+  word-wrap: break-word;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* Ajustamos gap para pantallas pequeñas */
+  gap: clamp(15px, 3vw, 25px);
+  /* Añadimos margen lateral para no tocar los bordes */
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.game-card {
+  position: relative;
+  background: #0b1025;
+  padding: clamp(15px, 3vw, 20px);
+  border-radius: 20px;
+  overflow: hidden;
+  /* Mejoramos renderizado en Android */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, transparent, #00f7ff, #8a2be2, #00f7ff, transparent);
+  /* Ajustamos tamaño para animación fluida en todos los dispositivos */
+  background-size: 200% 100%;
+  animation: energia 3s linear infinite;
+  border-radius: 20px;
+  /* Habilitamos aceleración por hardware */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.game-card::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #0b1025;
+  border-radius: 17px;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Prefijo para compatibilidad con versiones antiguas de Android */
+@-webkit-keyframes energia {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes energia {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.game-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: clamp(10px, 2vw, 15px);
+  /* Evitamos deformaciones en imágenes */
+  object-fit: cover;
+  height: auto;
+  /* Mejoramos carga de imágenes */
+  display: block;
+}
+
+.buttons {
+  display: flex;
+  gap: clamp(8px, 2vw, 10px);
+  /* Evitamos que los botones se compacten demasiado */
+  flex-wrap: wrap;
+}
+
+.buttons a {
+  flex: 1;
+  min-width: 120px;
+  padding: clamp(8px, 2vw, 10px);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  background: #00f7ff;
+  color: #000;
+  transition: transform .2s ease, box-shadow .2s ease;
+  /* Prefijos para transiciones */
+  -webkit-transition: transform .2s ease, box-shadow .2s ease;
+  /* Mejoramos legibilidad del texto */
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.buttons a.exe {
+  background: #8a2be2;
+  color: #fff;
+}
+
+.buttons a:hover,
+.buttons a:focus {
+  transform: scale(1.05);
+  -webkit-transform: scale(1.05);
+  box-shadow: 0 0 15px currentColor;
+  /* Añadimos estilo para focus (importante para navegación táctil) */
+  outline: none;
+}
+
+footer {
+  margin-top: clamp(20px, 5vw, 40px);
+  text-align: center;
+  opacity: .6;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  padding-bottom: 15px;
+}
